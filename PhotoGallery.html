@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demon Slayer Gallery</title>
+  
+  <link href="output.css" rel="stylesheet">
+</head>
+<body class="page" id="page">
+    <div id="bottom-glow"></div>
+    <div id="flame-container" style="z-index: 999;"></div>
+<video id="bgVideo" autoplay muted loop playsinline>
+  <source src="photos/fire bg.mp4" type="video/mp4">
+</video>
+
+  <div>
+    <h1 class="heading">Demon Slayer Photo Gallery</h1>
+
+    <div class="gallery-container">
+      <div class="gallery-grid">
+        <img src="photos/1.jpg" alt="">
+        <img src="photos/2.jpg" alt="">
+        <img src="photos/7.jpg" alt="">
+        <img src="photos/4.jpg" alt="">
+        <img src="photos/5.jpg" alt="">
+        <img src="photos/6.jpg" alt="">
+      </div>
+    </div>
+
+    <p class="footer-text">Made By: Mayesha Afrooz, C241488</p>
+  </div>
+
+ <!-- bg music -->
+  <audio id="bgMusic" loop>
+    <source src="photos/soundtrack.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.body.addEventListener("click", function() {
+      const music = document.getElementById("bgMusic");
+      music.play();
+setTimeout(() => {
+    
+ // --- Fire GIF burst ---
+const fireGif = document.createElement("img");
+fireGif.src = "photos/fire.gif";
+fireGif.style.position = "fixed";
+fireGif.style.top = "50%";
+fireGif.style.left = "50%";
+fireGif.style.height = "100vh"; 
+fireGif.style.width = "100vw"; 
+fireGif.style.transform = "translate(-50%, -50%)";
+fireGif.style.zIndex = "1000";
+document.body.appendChild(fireGif);
+
+setTimeout(() => {
+  fireGif.remove();
+  console.log("GIF removed");
+  // Show background video
+  const bgVideo = document.getElementById("bgVideo");
+  bgVideo.style.display = "block";
+
+  // Fade in bottom glow
+  const glow = document.getElementById("bottom-glow");
+  glow.style.opacity = "1";
+}, 1000);
+}, 3000);
+
+    }, { once: true }); 
+
+
+
+
+document.body.addEventListener("click", () => {
+  const container = document.getElementById("flame-container");
+
+  setInterval(() => {
+    const fragment = document.createElement("div");
+
+  
+    // Randomly choose one of the three types
+    const types = ["flame-small", "flame-medium", "flame-large"];
+    fragment.className = types[Math.floor(Math.random() * types.length)];
+
+    // Random horizontal position
+    fragment.style.left = Math.random() * window.innerWidth + "px";
+    // Start near bottom
+    fragment.style.top = window.innerHeight - 20 + "px";
+    container.appendChild(fragment);
+
+
+    setTimeout(() => fragment.remove(), 40000); 
+  }, 300); 
+}, { once: true });
+
+
+  </script>
+
+</body>
+</html>
